@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grammar Checker - Voca Learning</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Voca Learning</h1>
+            <p class="subtitle">Sửa lỗi ngữ pháp với AI</p>
+        </header>
+
+        <nav class="nav-tabs">
+            <a href="index.html" class="tab">🔍 Tra từ</a>
+            <a href="grammar.html" class="tab active">✍️ Grammar</a>
+            <a href="history.html" class="tab">📖 Lịch sử</a>
+        </nav>
+
+        <div class="grammar-section">
+            <div class="input-card">
+                <h3>📝 Nhập văn bản tiếng Anh của bạn</h3>
+                <textarea 
+                    id="textInput" 
+                    placeholder="Example: I goes to school yesterday. She don't like pizza. We was happy..."
+                    rows="8"
+                ></textarea>
+                <div class="button-group">
+                    <button id="checkBtn" class="btn-primary">
+                        <span class="btn-text">Kiểm tra ngữ pháp</span>
+                        <span class="btn-icon">✅</span>
+                    </button>
+                    <button id="clearBtn" class="btn-secondary">
+                        <span>🗑️ Xóa</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- API Key Setup -->
+        <div id="apiKeySection" class="api-key-section" style="display: none;">
+            <div class="api-key-card">
+                <h3>⚙️ Cấu hình API Key</h3>
+                <p>Bạn cần nhập Gemini API key để sử dụng ứng dụng</p>
+                <div class="api-key-input-group">
+                    <input 
+                        type="password" 
+                        id="apiKeyInput" 
+                        placeholder="Nhập Gemini API key của bạn..."
+                    >
+                    <button id="saveApiKeyBtn" class="btn-secondary">Lưu</button>
+                </div>
+                <a href="https://aistudio.google.com/app/apikey" target="_blank" class="api-link">
+                    Lấy API key miễn phí tại đây →
+                </a>
+            </div>
+        </div>
+
+        <!-- Loading -->
+        <div id="loadingSection" class="loading-section" style="display: none;">
+            <div class="loader"></div>
+            <p>Đang kiểm tra ngữ pháp...</p>
+        </div>
+
+        <!-- Result -->
+        <div id="resultSection" class="result-section" style="display: none;">
+            <div class="result-card">
+                <div class="grammar-result">
+                    <!-- Corrected Text -->
+                    <div class="corrected-section">
+                        <h3 style="color: #10b981; margin-bottom: 15px;">✅ Bản đã sửa</h3>
+                        <div id="correctedText" class="corrected-text"></div>
+                        <button id="copyBtn" class="btn-copy">
+                            📋 Copy văn bản đã sửa
+                        </button>
+                    </div>
+
+                    <!-- Errors List -->
+                    <div class="errors-section">
+                        <h3 style="color: #ef4444; margin-bottom: 15px;">🔍 Chi tiết các lỗi</h3>
+                        <div id="errorsList" class="errors-list"></div>
+                    </div>
+
+                    <!-- Original vs Corrected Comparison -->
+                    <div class="comparison-section">
+                        <div class="comparison-grid">
+                            <div class="comparison-item">
+                                <h4>❌ Văn bản gốc</h4>
+                                <div id="originalText" class="original-text"></div>
+                            </div>
+                            <div class="comparison-item">
+                                <h4>✅ Sau khi sửa</h4>
+                                <div id="finalText" class="final-text"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Error -->
+        <div id="errorSection" class="error-section" style="display: none;">
+            <div class="error-card">
+                <div class="error-icon">⚠️</div>
+                <h3>Có lỗi xảy ra</h3>
+                <p id="errorMessage"></p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Made with ❤️ for learning • Powered by Google Gemini AI</p>
+    </footer>
+
+    <script src="grammar.js"></script>
+</body>
+</html>

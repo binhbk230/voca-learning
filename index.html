@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voca Learning - Học từ vựng thông minh</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Voca Learning</h1>
+            <p class="subtitle">Tra từ và học từ vựng với AI</p>
+        </header>
+
+        <nav class="nav-tabs">
+            <a href="index.html" class="tab active">🔍 Tra từ</a>
+            <a href="grammar.html" class="tab">✍️ Grammar</a>
+            <a href="history.html" class="tab">📖 Lịch sử</a>
+        </nav>
+
+        <div class="search-section">
+            <div class="search-box">
+                <input 
+                    type="text" 
+                    id="wordInput" 
+                    placeholder="Nhập từ vựng cần tra..." 
+                    autocomplete="off"
+                >
+                <button id="searchBtn" class="btn-primary">
+                    <span class="btn-text">Tra từ</span>
+                    <span class="btn-icon">🔎</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- API Key Setup -->
+        <div id="apiKeySection" class="api-key-section" style="display: none;">
+            <div class="api-key-card">
+                <h3>⚙️ Cấu hình API Key</h3>
+                <p>Bạn cần nhập Gemini API key để sử dụng ứng dụng</p>
+                <div class="api-key-input-group">
+                    <input 
+                        type="password" 
+                        id="apiKeyInput" 
+                        placeholder="Nhập Gemini API key của bạn..."
+                    >
+                    <button id="saveApiKeyBtn" class="btn-secondary">Lưu</button>
+                </div>
+                <a href="https://aistudio.google.com/app/apikey" target="_blank" class="api-link">
+                    Lấy API key miễn phí tại đây →
+                </a>
+            </div>
+        </div>
+
+        <!-- Loading -->
+        <div id="loadingSection" class="loading-section" style="display: none;">
+            <div class="loader"></div>
+            <p>Đang tra từ...</p>
+        </div>
+
+        <!-- Result -->
+        <div id="resultSection" class="result-section" style="display: none;">
+            <div class="result-card">
+                <div class="word-header">
+                    <h2 id="resultWord" class="word-title"></h2>
+                    <button id="pronounceBtn" class="btn-pronounce" title="Phát âm">
+                        🔊
+                    </button>
+                </div>
+                
+                <div id="pronunciation" class="pronunciation"></div>
+                
+                <div id="resultContent" class="result-content"></div>
+            </div>
+        </div>
+
+        <!-- Error -->
+        <div id="errorSection" class="error-section" style="display: none;">
+            <div class="error-card">
+                <div class="error-icon">⚠️</div>
+                <h3>Có lỗi xảy ra</h3>
+                <p id="errorMessage"></p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Made with ❤️ for learning • Powered by Google Gemini AI</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
