@@ -298,3 +298,9 @@ async function confirmClearHistory() {
         alert('✅ Đã xóa toàn bộ lịch sử');
     }
 }
+
+// Expose functions called from dynamically generated onclick attributes
+window.viewWord = viewWord;
+window.deleteWord = deleteWord;
+window.pronounceWord = pronounceWord;
+window.loadHistory = loadHistory;

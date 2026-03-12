@@ -12,14 +12,14 @@ const WORKING_URL_STORAGE = 'vocaLearningWorkingUrl';
 // DOM Elements
 const wordInput = document.getElementById('wordInput');
 const searchBtn = document.getElementById('searchBtn');
-const apiKeySection = document.getElementById('apiKeySection');
-const loadingSection = document.getElementById('loadingSection');
-const resultSection = document.getElementById('resultSection');
-const errorSection = document.getElementById('errorSection');
+const apiKeySection = document.getElementById('lookup-apiKeySection');
+const loadingSection = document.getElementById('lookup-loadingSection');
+const resultSection = document.getElementById('lookup-resultSection');
+const errorSection = document.getElementById('lookup-errorSection');
 const resultWord = document.getElementById('resultWord');
 const pronunciation = document.getElementById('pronunciation');
 const resultContent = document.getElementById('resultContent');
-const errorMessage = document.getElementById('errorMessage');
+const errorMessage = document.getElementById('lookup-errorMessage');
 const pronounceBtn = document.getElementById('pronounceBtn');
 
 let currentApiKey = '';

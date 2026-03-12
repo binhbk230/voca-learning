@@ -10,19 +10,19 @@ const GEMINI_API_URLS = [
 const WORKING_URL_STORAGE = 'vocaLearningWorkingUrl';
 
 // DOM Elements
-const textInput = document.getElementById('textInput');
-const checkBtn = document.getElementById('checkBtn');
-const clearBtn = document.getElementById('clearBtn');
-const apiKeySection = document.getElementById('apiKeySection');
-const loadingSection = document.getElementById('loadingSection');
-const resultSection = document.getElementById('resultSection');
-const errorSection = document.getElementById('errorSection');
-const correctedText = document.getElementById('correctedText');
-const errorsList = document.getElementById('errorsList');
-const originalText = document.getElementById('originalText');
-const finalText = document.getElementById('finalText');
-const errorMessage = document.getElementById('errorMessage');
-const copyBtn = document.getElementById('copyBtn');
+const textInput = document.getElementById('grammar-textInput');
+const checkBtn = document.getElementById('grammar-checkBtn');
+const clearBtn = document.getElementById('grammar-clearBtn');
+const apiKeySection = document.getElementById('grammar-apiKeySection');
+const loadingSection = document.getElementById('grammar-loadingSection');
+const resultSection = document.getElementById('grammar-resultSection');
+const errorSection = document.getElementById('grammar-errorSection');
+const correctedText = document.getElementById('grammar-correctedText');
+const errorsList = document.getElementById('grammar-errorsList');
+const originalText = document.getElementById('grammar-originalText');
+const finalText = document.getElementById('grammar-finalText');
+const errorMessage = document.getElementById('grammar-errorMessage');
+const copyBtn = document.getElementById('grammar-copyBtn');
 
 let currentApiKey = '';
 

@@ -12,12 +12,12 @@ const WORKING_URL_STORAGE = 'vocaLearningWorkingUrl';
 // DOM Elements
 const passageInput = document.getElementById('passageInput');
 const analyzeBtn = document.getElementById('analyzeBtn');
-const clearBtn = document.getElementById('clearBtn');
-const apiKeySection = document.getElementById('apiKeySection');
-const loadingSection = document.getElementById('loadingSection');
-const resultSection = document.getElementById('resultSection');
-const errorSection = document.getElementById('errorSection');
-const errorMessage = document.getElementById('errorMessage');
+const clearBtn = document.getElementById('passage-clearBtn');
+const apiKeySection = document.getElementById('passage-apiKeySection');
+const loadingSection = document.getElementById('passage-loadingSection');
+const resultSection = document.getElementById('passage-resultSection');
+const errorSection = document.getElementById('passage-errorSection');
+const errorMessage = document.getElementById('passage-errorMessage');
 
 const idiomsContent = document.getElementById('idiomsContent');
 const technicalContent = document.getElementById('technicalContent');

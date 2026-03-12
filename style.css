@@ -75,10 +75,15 @@ header h1 {
     border-radius: 12px;
     font-weight: 600;
     transition: all 0.3s ease;
+    background: rgba(0, 0, 0, 0.18);
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-family: inherit;
 }
 
 .tab:hover {
-    background: rgba(255, 255, 255, 0.2);
+    background: rgba(0, 0, 0, 0.28);
 }
 
 .tab.active {
@@ -547,6 +552,21 @@ header h1 {
 .btn-delete:hover {
     background: var(--danger);
     color: var(--white);
+}
+
+/* SPA Page Sections */
+.page-section {
+    display: none;
+}
+
+.page-section.active {
+    display: block;
+    animation: pageFadeIn 0.22s ease both;
+}
+
+@keyframes pageFadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
 /* Footer */
