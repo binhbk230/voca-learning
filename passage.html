@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phân tích đoạn văn - Voca Learning</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Voca Learning</h1>
+            <p class="subtitle">Học từ vựng qua đoạn văn với AI</p>
+        </header>
+
+        <nav class="nav-tabs">
+            <a href="index.html" class="tab">🔍 Tra từ</a>
+            <a href="grammar.html" class="tab">✍️ Grammar</a>
+            <a href="passage.html" class="tab active">📄 Đoạn văn</a>
+            <a href="history.html" class="tab">📖 Lịch sử</a>
+        </nav>
+
+        <div class="passage-section">
+            <div class="input-card">
+                <h3>📄 Nhập đoạn văn tiếng Anh</h3>
+                <textarea
+                    id="passageInput"
+                    placeholder="Paste đoạn văn tiếng Anh vào đây để phân tích từ vựng..."
+                    rows="10"
+                ></textarea>
+                <div class="button-group">
+                    <button id="analyzeBtn" class="btn-primary">
+                        <span class="btn-text">Phân tích</span>
+                        <span class="btn-icon">🔬</span>
+                    </button>
+                    <button id="clearBtn" class="btn-secondary">
+                        <span>🗑️ Xóa</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- API Key Setup -->
+        <div id="apiKeySection" class="api-key-section" style="display: none;">
+            <div class="api-key-card">
+                <h3>⚙️ Cấu hình API Key</h3>
+                <p>Thêm API key vào file <code>.env</code> ở thư mục gốc rồi khởi động lại server:</p>
+                <pre style="background:#f4f4f4;padding:10px;border-radius:6px;font-size:0.9rem;">GEMINI_API_KEY=your_api_key_here</pre>
+                <a href="https://aistudio.google.com/app/apikey" target="_blank" class="api-link">
+                    Lấy API key miễn phí tại đây →
+                </a>
+            </div>
+        </div>
+
+        <!-- Loading -->
+        <div id="loadingSection" class="loading-section" style="display: none;">
+            <div class="loader"></div>
+            <p>Đang phân tích đoạn văn...</p>
+        </div>
+
+        <!-- Result -->
+        <div id="resultSection" class="result-section" style="display: none;">
+
+            <!-- Tab navigation for result sections -->
+            <div class="result-tabs">
+                <button class="result-tab active" data-tab="idioms">🗣️ Idioms &amp; Slang</button>
+                <button class="result-tab" data-tab="technical">🔬 Từ chuyên ngành</button>
+                <button class="result-tab" data-tab="keyvocab">⭐ Từ cốt lõi</button>
+                <button class="result-tab" data-tab="patterns">🏗️ Mẫu câu</button>
+            </div>
+
+            <!-- Idioms & Slang -->
+            <div id="tab-idioms" class="result-tab-content active">
+                <div class="result-card">
+                    <h3 class="section-title">🗣️ Idioms &amp; Slang Analysis</h3>
+                    <p class="section-desc">Thành ngữ, cụm từ cố định và từ lóng trong đoạn văn</p>
+                    <div id="idiomsContent"></div>
+                </div>
+            </div>
+
+            <!-- Technical Vocabulary -->
+            <div id="tab-technical" class="result-tab-content">
+                <div class="result-card">
+                    <h3 class="section-title">🔬 Technical Vocabulary</h3>
+                    <p class="section-desc">Thuật ngữ chuyên môn liên quan đến chủ đề</p>
+                    <div id="technicalContent"></div>
+                </div>
+            </div>
+
+            <!-- Key Vocabulary -->
+            <div id="tab-keyvocab" class="result-tab-content">
+                <div class="result-card">
+                    <h3 class="section-title">⭐ Key Vocabulary</h3>
+                    <p class="section-desc">10–15 từ vựng quan trọng nhất trong đoạn văn</p>
+                    <div id="keyVocabContent"></div>
+                </div>
+            </div>
+
+            <!-- Sentence Patterns -->
+            <div id="tab-patterns" class="result-tab-content">
+                <div class="result-card">
+                    <h3 class="section-title">🏗️ Sentence Patterns</h3>
+                    <p class="section-desc">Các mẫu câu được sử dụng trong đoạn văn và cách áp dụng</p>
+                    <div id="patternsContent"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Error -->
+        <div id="errorSection" class="error-section" style="display: none;">
+            <div class="error-card">
+                <div class="error-icon">⚠️</div>
+                <h3>Có lỗi xảy ra</h3>
+                <p id="errorMessage"></p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Made with ❤️ for learning • Powered by Google Gemini AI</p>
+    </footer>
+
+    <script src="passage.js"></script>
+</body>
+</html>

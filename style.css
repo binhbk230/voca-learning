@@ -873,3 +873,401 @@ footer {
     }
 }
 
+/* ==========================================
+   Passage Analysis Page
+   ========================================== */
+
+.passage-section {
+    animation: fadeIn 0.6s ease 0.3s both;
+}
+
+/* Result tabs (inside result section) */
+.result-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.result-tab {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.2);
+    color: var(--white);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.result-tab:hover {
+    background: rgba(255,255,255,0.35);
+}
+
+.result-tab.active {
+    background: var(--white);
+    color: var(--primary);
+    box-shadow: var(--shadow);
+}
+
+.result-tab-content {
+    display: none;
+}
+
+.result-tab-content.active {
+    display: block;
+    animation: fadeInUp 0.35s ease;
+}
+
+/* Section header inside result card */
+.section-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 6px;
+}
+
+.section-desc {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+}
+
+/* Empty analysis state */
+.empty-analysis {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-light);
+}
+
+.empty-analysis span {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* ---- Idiom cards ---- */
+.vocab-card {
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    border-left: 4px solid var(--primary);
+    transition: box-shadow 0.2s ease;
+}
+
+.vocab-card:hover {
+    box-shadow: var(--shadow);
+}
+
+.vocab-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.vocab-phrase {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.vocab-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge-idiom {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: var(--white);
+}
+
+.vocab-meaning,
+.vocab-context,
+.vocab-example {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 6px;
+    color: var(--text);
+}
+
+.vocab-example {
+    color: var(--text-light);
+}
+
+/* ---- Technical table ---- */
+.tech-table-wrapper {
+    overflow-x: auto;
+    border-radius: 10px;
+}
+
+.tech-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.tech-table thead tr {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: var(--white);
+}
+
+.tech-table th {
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.tech-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e5e7eb;
+    vertical-align: top;
+    line-height: 1.5;
+}
+
+.tech-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.tech-table tbody tr:hover {
+    background: #f9fafb;
+}
+
+.tech-term {
+    color: var(--primary);
+    font-size: 1rem;
+}
+
+.pos-badge {
+    background: #ede9fe;
+    color: #7c3aed;
+    padding: 3px 10px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ---- Key Vocab grid ---- */
+.keyvocab-count {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 16px;
+}
+
+.keyvocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+}
+
+.keyvocab-card {
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 16px 18px;
+    border-top: 3px solid var(--primary);
+    transition: all 0.25s ease;
+}
+
+.keyvocab-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.keyvocab-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+}
+
+.keyvocab-num {
+    background: var(--primary);
+    color: var(--white);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.keyvocab-word {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.keyvocab-pos {
+    background: #ede9fe;
+    color: #7c3aed;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.keyvocab-ipa {
+    font-family: 'Courier New', monospace;
+    color: #7c3aed;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.keyvocab-meaning,
+.keyvocab-usage,
+.keyvocab-example {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    margin-bottom: 5px;
+    color: var(--text);
+}
+
+.keyvocab-example {
+    color: var(--text-light);
+}
+
+/* Responsive for Passage */
+@media (max-width: 768px) {
+    .result-tabs {
+        gap: 6px;
+    }
+
+    .result-tab {
+        padding: 8px 14px;
+        font-size: 0.85rem;
+    }
+
+    .keyvocab-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tech-table th,
+    .tech-table td {
+        padding: 10px 12px;
+        font-size: 0.88rem;
+    }
+}
+
+/* ---- Sentence Pattern cards ---- */
+.pattern-card {
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    border-left: 4px solid #f59e0b;
+    transition: box-shadow 0.2s ease;
+}
+
+.pattern-card:hover {
+    box-shadow: var(--shadow);
+}
+
+.pattern-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.pattern-num {
+    background: #f59e0b;
+    color: var(--white);
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.pattern-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #b45309;
+}
+
+.pattern-structure {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.pattern-structure-label {
+    background: #fef3c7;
+    color: #92400e;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pattern-struct-code {
+    background: #fff7ed;
+    color: #c2410c;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border: 1px solid #fed7aa;
+}
+
+.pattern-explanation,
+.pattern-another {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 8px;
+    color: var(--text);
+}
+
+.pattern-another {
+    color: var(--text-light);
+}
+
+.pattern-in-passage {
+    margin-bottom: 10px;
+}
+
+.pattern-label-tag {
+    display: inline-block;
+    background: #d1fae5;
+    color: #065f46;
+    padding: 2px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.pattern-quote {
+    margin: 0;
+    padding: 10px 16px;
+    background: var(--white);
+    border-left: 3px solid #10b981;
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
