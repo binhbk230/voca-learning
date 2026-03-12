@@ -7,16 +7,12 @@ const GEMINI_API_URLS = [
     'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-pro:generateContent',
     'https://generativelanguage.googleapis.com/v1/models/gemini-1.5-pro:generateContent'
 ];
-const API_KEY_STORAGE = 'vocaLearningApiKey';
-const HISTORY_STORAGE = 'vocaLearningHistory';
 const WORKING_URL_STORAGE = 'vocaLearningWorkingUrl';
 
 // DOM Elements
 const wordInput = document.getElementById('wordInput');
 const searchBtn = document.getElementById('searchBtn');
 const apiKeySection = document.getElementById('apiKeySection');
-const apiKeyInput = document.getElementById('apiKeyInput');
-const saveApiKeyBtn = document.getElementById('saveApiKeyBtn');
 const loadingSection = document.getElementById('loadingSection');
 const resultSection = document.getElementById('resultSection');
 const errorSection = document.getElementById('errorSection');
@@ -31,42 +27,33 @@ let currentWord = '';
 let currentPronunciation = '';
 
 // Initialize
-document.addEventListener('DOMContentLoaded', () => {
-    checkApiKey();
+document.addEventListener('DOMContentLoaded', async () => {
+    await loadApiKey();
     
     // Event listeners
     searchBtn.addEventListener('click', searchWord);
     wordInput.addEventListener('keypress', (e) => {
         if (e.key === 'Enter') searchWord();
     });
-    saveApiKeyBtn.addEventListener('click', saveApiKey);
     pronounceBtn.addEventListener('click', pronounceWord);
 });
 
-// Check if API key exists
-function checkApiKey() {
-    const savedKey = localStorage.getItem(API_KEY_STORAGE);
-    if (savedKey) {
-        currentApiKey = savedKey;
+// Load API key from server environment
+async function loadApiKey() {
+    try {
+        const res = await fetch('/api/config');
+        if (!res.ok) {
+            const err = await res.json();
+            showApiKeySection();
+            console.error(err.error);
+            return;
+        }
+        const data = await res.json();
+        currentApiKey = data.apiKey;
         hideAllSections();
-    } else {
+    } catch (e) {
         showApiKeySection();
     }
-}
-
-// Save API Key
-function saveApiKey() {
-    const key = apiKeyInput.value.trim();
-    if (!key) {
-        alert('Vui lòng nhập API key');
-        return;
-    }
-    
-    localStorage.setItem(API_KEY_STORAGE, key);
-    currentApiKey = key;
-    apiKeyInput.value = '';
-    hideAllSections();
-    alert('✅ Đã lưu API key thành công!');
 }
 
 // Search Word
@@ -88,7 +75,7 @@ async function searchWord() {
     
     try {
         const result = await lookupWord(word);
-        saveToHistory(word, result);
+        await saveToHistory(word, result);
         displayResult(word, result);
     } catch (error) {
         showError(error.message);
@@ -309,15 +296,7 @@ function pronounceWord() {
 }
 
 // Save to history
-function saveToHistory(word, result) {
-    const history = getHistory();
-    
-    // Check if word already exists, remove it to add new one at the top
-    const existingIndex = history.findIndex(item => item.word.toLowerCase() === word.toLowerCase());
-    if (existingIndex !== -1) {
-        history.splice(existingIndex, 1);
-    }
-    
+async function saveToHistory(word, result) {
     // Extract pronunciation
     const pronunciationMatch = result.match(/\*\*Phát âm.*?\*\*:?\s*\[?([^\]\n]+)\]?/i);
     const pronunciationText = pronunciationMatch ? pronunciationMatch[1].trim() : '';
@@ -334,20 +313,15 @@ function saveToHistory(word, result) {
         timestamp: new Date().toISOString()
     };
     
-    history.unshift(historyItem); // Add to beginning
-    
-    // Keep only last 100 words
-    if (history.length > 100) {
-        history.pop();
+    try {
+        await fetch('/api/history', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(historyItem)
+        });
+    } catch (error) {
+        console.error('Lỗi lưu lịch sử:', error);
     }
-    
-    localStorage.setItem(HISTORY_STORAGE, JSON.stringify(history));
-}
-
-// Get history
-function getHistory() {
-    const history = localStorage.getItem(HISTORY_STORAGE);
-    return history ? JSON.parse(history) : [];
 }
 
 // Show/Hide sections

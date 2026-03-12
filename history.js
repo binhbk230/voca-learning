@@ -1,6 +1,3 @@
-// Constants
-const HISTORY_STORAGE = 'vocaLearningHistory';
-
 // DOM Elements
 const totalWords = document.getElementById('totalWords');
 const searchHistory = document.getElementById('searchHistory');
@@ -20,12 +17,16 @@ document.addEventListener('DOMContentLoaded', () => {
     clearHistoryBtn.addEventListener('click', confirmClearHistory);
 });
 
-// Load history from localStorage
-function loadHistory() {
-    const historyData = localStorage.getItem(HISTORY_STORAGE);
-    allHistory = historyData ? JSON.parse(historyData) : [];
+// Load history from API
+async function loadHistory() {
+    try {
+        const response = await fetch('/api/history');
+        allHistory = await response.json();
+    } catch (error) {
+        console.error('Lỗi tải lịch sử:', error);
+        allHistory = [];
+    }
     filteredHistory = [...allHistory];
-    
     displayHistory();
 }
 
@@ -260,40 +261,36 @@ function pronounceWord(word) {
 }
 
 // Delete word
-function deleteWord(index) {
+async function deleteWord(index) {
     const item = filteredHistory[index];
     if (!item) return;
     
     if (confirm(`Bạn có chắc muốn xóa từ "${item.word}"?`)) {
-        // Find the item in allHistory
-        const allIndex = allHistory.findIndex(h => 
-            h.word === item.word && h.timestamp === item.timestamp
-        );
-        
-        if (allIndex !== -1) {
-            allHistory.splice(allIndex, 1);
-            localStorage.setItem(HISTORY_STORAGE, JSON.stringify(allHistory));
+        try {
+            await fetch(`/api/history/${encodeURIComponent(item.word)}`, {
+                method: 'DELETE'
+            });
+        } catch (error) {
+            console.error('Lỗi xóa từ:', error);
         }
-        
-        // Reload history
-        loadHistory();
-        
-        // Reapply filter if search is active
-        if (searchHistory.value.trim()) {
-            filterHistory();
-        }
+        await loadHistory();
+        if (searchHistory.value.trim()) filterHistory();
     }
 }
 
 // Clear all history
-function confirmClearHistory() {
+async function confirmClearHistory() {
     if (allHistory.length === 0) {
         alert('Lịch sử đã trống');
         return;
     }
     
     if (confirm(`Bạn có chắc muốn xóa toàn bộ ${allHistory.length} từ trong lịch sử?`)) {
-        localStorage.removeItem(HISTORY_STORAGE);
+        try {
+            await fetch('/api/history', { method: 'DELETE' });
+        } catch (error) {
+            console.error('Lỗi xóa lịch sử:', error);
+        }
         allHistory = [];
         filteredHistory = [];
         searchHistory.value = '';

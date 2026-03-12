@@ -7,7 +7,6 @@ const GEMINI_API_URLS = [
     'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-pro:generateContent',
     'https://generativelanguage.googleapis.com/v1/models/gemini-1.5-pro:generateContent'
 ];
-const API_KEY_STORAGE = 'vocaLearningApiKey';
 const WORKING_URL_STORAGE = 'vocaLearningWorkingUrl';
 
 // DOM Elements
@@ -15,8 +14,6 @@ const textInput = document.getElementById('textInput');
 const checkBtn = document.getElementById('checkBtn');
 const clearBtn = document.getElementById('clearBtn');
 const apiKeySection = document.getElementById('apiKeySection');
-const apiKeyInput = document.getElementById('apiKeyInput');
-const saveApiKeyBtn = document.getElementById('saveApiKeyBtn');
 const loadingSection = document.getElementById('loadingSection');
 const resultSection = document.getElementById('resultSection');
 const errorSection = document.getElementById('errorSection');
@@ -30,13 +27,12 @@ const copyBtn = document.getElementById('copyBtn');
 let currentApiKey = '';
 
 // Initialize
-document.addEventListener('DOMContentLoaded', () => {
-    checkApiKey();
+document.addEventListener('DOMContentLoaded', async () => {
+    await loadApiKey();
     
     // Event listeners
     checkBtn.addEventListener('click', checkGrammar);
     clearBtn.addEventListener('click', clearText);
-    saveApiKeyBtn.addEventListener('click', saveApiKey);
     copyBtn.addEventListener('click', copyToClipboard);
     
     // Auto-resize textarea
@@ -49,30 +45,22 @@ function autoResize() {
     textInput.style.height = textInput.scrollHeight + 'px';
 }
 
-// Check if API key exists
-function checkApiKey() {
-    const savedKey = localStorage.getItem(API_KEY_STORAGE);
-    if (savedKey) {
-        currentApiKey = savedKey;
+// Load API key from server environment
+async function loadApiKey() {
+    try {
+        const res = await fetch('/api/config');
+        if (!res.ok) {
+            const err = await res.json();
+            showApiKeySection();
+            console.error(err.error);
+            return;
+        }
+        const data = await res.json();
+        currentApiKey = data.apiKey;
         hideAllSections();
-    } else {
+    } catch (e) {
         showApiKeySection();
     }
-}
-
-// Save API Key
-function saveApiKey() {
-    const key = apiKeyInput.value.trim();
-    if (!key) {
-        alert('Vui lòng nhập API key');
-        return;
-    }
-    
-    localStorage.setItem(API_KEY_STORAGE, key);
-    currentApiKey = key;
-    apiKeyInput.value = '';
-    hideAllSections();
-    alert('✅ Đã lưu API key thành công!');
 }
 
 // Clear text
