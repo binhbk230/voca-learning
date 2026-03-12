@@ -1,7 +1,7 @@
 require('dotenv').config();
 
 const express = require('express');
-const sqlite3 = require('sqlite3').verbose();
+const { neon } = require('@neondatabase/serverless');
 const path = require('path');
 const bodyParser = require('body-parser');
 
@@ -11,7 +11,29 @@ const PORT = process.env.PORT || 3000;
 app.use(bodyParser.json());
 app.use(express.static(path.join(__dirname)));
 
-// Config endpoint - exposes env vars to frontend (local use only)
+// Init Neon serverless client (connects over HTTPS, no port 5432 needed)
+const sql = neon(process.env.DATABASE_URL);
+
+// Create table if not exists
+(async () => {
+    try {
+        await sql`
+            CREATE TABLE IF NOT EXISTS history (
+                id SERIAL PRIMARY KEY,
+                word TEXT NOT NULL UNIQUE,
+                pronunciation TEXT,
+                result TEXT,
+                preview TEXT,
+                timestamp TEXT NOT NULL
+            )
+        `;
+        console.log('Kết nối Neon PostgreSQL thành công');
+    } catch (err) {
+        console.error('Lỗi khởi tạo database:', err.message);
+    }
+})();
+
+// Config endpoint
 app.get('/api/config', (req, res) => {
     const apiKey = process.env.GEMINI_API_KEY;
     if (!apiKey || apiKey === 'your_api_key_here') {
@@ -20,62 +42,56 @@ app.get('/api/config', (req, res) => {
     res.json({ apiKey });
 });
 
-// Init SQLite database
-const db = new sqlite3.Database(path.join(__dirname, 'history.db'), (err) => {
-    if (err) {
-        console.error('Lỗi mở database:', err.message);
-    } else {
-        console.log('Kết nối SQLite thành công');
-        db.run(`CREATE TABLE IF NOT EXISTS history (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            word TEXT NOT NULL UNIQUE,
-            pronunciation TEXT,
-            result TEXT,
-            preview TEXT,
-            timestamp TEXT NOT NULL
-        )`);
+// GET all history
+app.get('/api/history', async (req, res) => {
+    try {
+        const rows = await sql`SELECT * FROM history ORDER BY timestamp DESC`;
+        res.json(rows);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
     }
 });
 
-// GET all history
-app.get('/api/history', (req, res) => {
-    db.all('SELECT * FROM history ORDER BY timestamp DESC', [], (err, rows) => {
-        if (err) return res.status(500).json({ error: err.message });
-        res.json(rows);
-    });
-});
-
 // POST save/update a word
-app.post('/api/history', (req, res) => {
+app.post('/api/history', async (req, res) => {
     const { word, pronunciation, result, preview, timestamp } = req.body;
     if (!word || !timestamp) return res.status(400).json({ error: 'Thiếu thông tin' });
 
-    db.run(
-        `INSERT OR REPLACE INTO history (word, pronunciation, result, preview, timestamp)
-         VALUES (?, ?, ?, ?, ?)`,
-        [word, pronunciation || '', result || '', preview || '', timestamp],
-        function (err) {
-            if (err) return res.status(500).json({ error: err.message });
-            res.json({ success: true });
-        }
-    );
+    try {
+        await sql`
+            INSERT INTO history (word, pronunciation, result, preview, timestamp)
+            VALUES (${word}, ${pronunciation || ''}, ${result || ''}, ${preview || ''}, ${timestamp})
+            ON CONFLICT (word) DO UPDATE SET
+                pronunciation = EXCLUDED.pronunciation,
+                result = EXCLUDED.result,
+                preview = EXCLUDED.preview,
+                timestamp = EXCLUDED.timestamp
+        `;
+        res.json({ success: true });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
 });
 
 // DELETE a specific word
-app.delete('/api/history/:word', (req, res) => {
+app.delete('/api/history/:word', async (req, res) => {
     const word = decodeURIComponent(req.params.word);
-    db.run('DELETE FROM history WHERE word = ?', [word], function (err) {
-        if (err) return res.status(500).json({ error: err.message });
+    try {
+        await sql`DELETE FROM history WHERE word = ${word}`;
         res.json({ success: true });
-    });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
 });
 
 // DELETE all history
-app.delete('/api/history', (req, res) => {
-    db.run('DELETE FROM history', [], function (err) {
-        if (err) return res.status(500).json({ error: err.message });
+app.delete('/api/history', async (req, res) => {
+    try {
+        await sql`DELETE FROM history`;
         res.json({ success: true });
-    });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
 });
 
 app.listen(PORT, () => {
